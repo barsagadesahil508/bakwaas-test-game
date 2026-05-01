@@ -1,450 +1,125 @@
 <!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Bakwaas Test</title>
-<style>
-  body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
-    margin: 0; padding: 0;
-    display: flex; justify-content: center; align-items: center;
-    height: 100vh;
-  }
-  .container {
-    background: white;
-    border-radius: 15px;
-    width: 400px;
-    max-width: 95vw;
-    padding: 25px 30px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-    text-align: center;
-    position: relative;
-  }
-  h1 {
-    font-size: 2.2rem;
-    font-weight: bold;
-    margin-bottom: 0.3em;
-    color: #ff4757;
-    text-shadow: 1px 1px 2px #b8323c;
-  }
-  .small-text {
-    font-size: 0.8rem;
-    color: #666;
-    margin-bottom: 20px;
-    font-style: italic;
-  }
-  button, input[type=text] {
-    padding: 10px 18px;
-    font-size: 1.1rem;
-    border: none;
-    border-radius: 8px;
-    margin-top: 15px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-  }
-  button {
-    background-color: #ff6b81;
-    color: white;
-    font-weight: 600;
-  }
-  button:hover {
-    background-color: #ff4757;
-  }
-  input[type=text] {
-    width: 85%;
-    border: 2px solid #ff6b81;
-    outline: none;
-  }
-  .difficulty-btn {
-    background-color: #74b9ff;
-    color: #2d3436;
-    margin: 10px 8px 0 8px;
-    width: 100px;
-  }
-  .difficulty-btn:hover {
-    background-color: #0984e3;
-    color: white;
-  }
-  .question {
-    font-size: 1.3rem;
-    font-weight: 600;
-    margin-bottom: 20px;
-    min-height: 70px;
-    color: #2d3436;
-  }
-  .options {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin-bottom: 20px;
-  }
-  .option-btn {
-    background-color: #ffeaa7;
-    color: #2d3436;
-    font-weight: 600;
-    padding: 10px;
-    border-radius: 8px;
-    cursor: pointer;
-    border: 2px solid transparent;
-    text-align: left;
-    transition: background-color 0.3s ease, border-color 0.3s ease;
-  }
-  .option-btn:hover {
-    background-color: #fab1a0;
-  }
-  .option-btn:disabled {
-    cursor: not-allowed;
-    opacity: 0.7;
-  }
-  .message {
-    font-weight: 700;
-    font-size: 1.15rem;
-    margin-bottom: 15px;
-    min-height: 26px;
-    color: #00b894;
-  }
-  .message.wrong {
-    color: #d63031;
-  }
-  .certificate {
-    border: 6px solid #fd79a8;
-    border-radius: 15px;
-    background: linear-gradient(135deg, #ffeaa7, #fab1a0);
-    padding: 30px;
-    color: #2d3436;
-    font-weight: 700;
-    position: relative;
-  }
-  .certificate h2 {
-    font-size: 2rem;
-    margin-bottom: 15px;
-  }
-  .certificate p {
-    font-size: 1.25rem;
-  }
-  .cert-footer {
-    margin-top: 40px;
-    font-size: 0.95rem;
-    color: #6c5ce7;
-    font-style: italic;
-  }
-  .cert-buttons {
-    margin-top: 30px;
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
-  }
-  .cert-buttons button {
-    background-color: #6c5ce7;
-    color: white;
-    width: 120px;
-    padding: 10px 0;
-    border-radius: 8px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .cert-buttons button:hover {
-    background-color: #341f97;
-  }
-  #bottomButtons {
-    margin-top: 20px;
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-  }
-</style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-</head>
-<body>
-<div class="container" id="app">
-  <!-- Content dynamically inserted here -->
-</div>
-<div id="bottomButtons" style="display:none;">
-  <button id="downloadCert">Download Certificate</button>
-  <button id="restartGame">Restart Game</button>
-</div>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eagle 2.0 Prediction 🦅</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="loader" class="loader-wrap"><div class="loader"></div></div>
 
-<script>
-  const app = document.getElementById('app');
-  const downloadBtn = document.getElementById('downloadCert');
-  const restartBtn = document.getElementById('restartGame');
-  let userName = '';
-  let difficulty = '';
-  let currentQIndex = 0;
-  let questions = [];
-  let score = 0;
+    <header class="header">
+      <div class="brand">Eagle 2.0 Prediction 🦅</div>
+      <nav class="nav">
+        <a href="#home">Home</a>
+        <a href="#contest">Live Contest</a>
+        <a href="#question">Question</a>
+        <a href="#winners">Winners</a>
+      </nav>
+    </header>
 
-  // 100 funny questions in Hindi with answers, divided by difficulty
-  // 30 hard, 30 medium, 40 easy
-  const allQuestions = {
-    easy: [
-      {q:"सबसे बड़ा फल कौन सा है?", options:["तरबूज","सेब","केला","संतरा"], answer:"तरबूज"},
-      {q:"मुर्गी पहले आई या अंडा?", options:["मुर्गी","अंडा","दोनों","कुछ नहीं"], answer:"अंडा"},
-      {q:"आम को क्या कहते हैं?", options:["मैंगो","सिंघाड़ा","कटहल","कटहल"], answer:"मैंगो"},
-      {q:"भारत की राजधानी क्या है?", options:["मुंबई","दिल्ली","चेन्नई","कोलकाता"], answer:"दिल्ली"},
-      {q:"गब्बर का प्रसिद्ध डायलॉग क्या है?", options:["कितने आदमी थे?","ये हाथ मुझे दे दे ताला!","हमें कोई डर नहीं","मैं तेरा बाप हूँ"], answer:"कितने आदमी थे?"},
-      {q:"बिल्ली कितने पैर वाली होती है?", options:["2","3","4","5"], answer:"4"},
-      {q:"चाँद पर पानी है क्या?", options:["हाँ","नहीं","शायद","मुझे नहीं पता"], answer:"नहीं"},
-      {q:"गाजर का रंग क्या होता है?", options:["लाल","नीला","नारंगी","पीला"], answer:"नारंगी"},
-      {q:"भारत का राष्ट्रीय पशु कौन सा है?", options:["शेर","हाथी","बाघ","गाय"], answer:"बाघ"},
-      {q:"सबसे तेज दौड़ने वाला जानवर कौन है?", options:["शेर","चीता","गैंडा","हाथी"], answer:"चीता"},
-      {q:"चाय में क्या डालते हैं?", options:["दूध","पानी","दूध और पानी","तेल"], answer:"दूध और पानी"},
-      {q:"सूरज किस दिशा में उगता है?", options:["पूर्व","पश्चिम","उत्तर","दक्षिण"], answer:"पूर्व"},
-      {q:"पानी का रासायनिक नाम क्या है?", options:["H2O","CO2","O2","NaCl"], answer:"H2O"},
-      {q:"सबसे ऊँचा पहाड़ कौन सा है?", options:["एवरेस्ट","कंचनजंगा","नंदा देवी","मकालू"], answer:"एवरेस्ट"},
-      {q:"धूप से क्या बनता है?", options:["छाया","सूरज","ताप","नमी"], answer:"ताप"},
-      {q:"मनुष्य का सबसे बड़ा अंग कौन सा है?", options:["हृदय","मस्तिष्क","त्वचा","फेफड़े"], answer:"त्वचा"},
-      {q:"सबसे बड़ा महासागर कौन सा है?", options:["अटलांटिक","प्रशांत","हिन्द महासागर","आर्कटिक"], answer:"प्रशांत"},
-      {q:"दिन में कितने घंटे होते हैं?", options:["12","24","36","48"], answer:"24"},
-      {q:"सबसे लंबी नदी कौन सी है?", options:["गंगा","यमुना","नील नदी","मिसीसिपी"], answer:"नील नदी"},
-      {q:"भारत की भाषा कौन सी है?", options:["अंग्रेज़ी","हिंदी","फ्रेंच","चीनी"], answer:"हिंदी"},
-      {q:"गणेश जी का वाहन क्या है?", options:["मोर","मूसा","चूहा","हाथी"], answer:"चूहा"},
-      {q:"पानी ठंडा होता है या गरम?", options:["ठंडा","गरम","दोनों","कुछ नहीं"], answer:"दोनों"},
-      {q:"सबसे ज्यादा खाया जाने वाला फल कौन सा है?", options:["सेब","केला","आम","संतरा"], answer:"केला"},
-      {q:"सबसे मीठा फल कौन सा है?", options:["आम","सेब","अंगूर","तरबूज"], answer:"आम"},
-      {q:"चाँद का रंग क्या है?", options:["सफ़ेद","नीला","पीला","लाल"], answer:"सफ़ेद"},
-      {q:"टमाटर किस रंग का होता है?", options:["हरा","लाल","पीला","नीला"], answer:"लाल"},
-      {q:"कौन सा जानवर उड़ नहीं सकता?", options:["गधा","हाथी","गैंडा","टट्टू"], answer:"गधा"},
-      {q:"सूरज कहां से निकलता है?", options:["पूर्व","पश्चिम","उत्तर","दक्षिण"], answer:"पूर्व"},
-      {q:"भारत का राष्ट्रीय पक्षी कौन सा है?", options:["मोर","कबूतर","गाय","हंस"], answer:"मोर"},
-      {q:"सबसे बड़ा फूल कौन सा है?", options:["रौज़","सूरजमुखी","ब्लूम","नीलकंठ"], answer:"रौज़"},
-      {q:"सबसे तेज़ उड़ने वाली चिड़िया कौन सी है?", options:["गिद्ध","चील","गोल्डन ईगल","हंस"], answer:"गोल्डन ईगल"},
-      {q:"बिल्ली के कितने पंजे होते हैं?", options:["8","10","12","14"], answer:"10"},
-      {q:"सबसे ज्यादा खाया जाने वाला सब्ज़ी कौन सी है?", options:["आलू","प्याज","टमाटर","गाजर"], answer:"आलू"},
-      {q:"भारत की सबसे बड़ी नदी कौन सी है?", options:["गंगा","यमुना","सिंधु","गोदावरी"], answer:"गंगा"},
-      {q:"सबसे हल्का फल कौन सा है?", options:["स्ट्रॉबेरी","किवी","लीची","आम"], answer:"स्ट्रॉबेरी"},
-      {q:"सबसे ज्यादा मीठी चीज़ कौन सी है?", options:["शक्कर","शहद","गुड़","मिठाई"], answer:"शहद"},
-      {q:"कौन सा जानवर सबसे ज्यादा लंबा होता है?", options:["जिराफ","हाथी","गैंडा","गुलाबी डॉल्फिन"], answer:"जिराफ"},
-      {q:"सबसे मीठी चाय कौन सी होती है?", options:["मसाला चाय","गुलाबी चाय","सादा चाय","अदरक वाली चाय"], answer:"मसाला चाय"},
-      {q:"चाँद की सतह पर क्या है?", options:["रॉक","पानी","हवा","नमी"], answer:"रॉक"},
-      {q:"सबसे गर्म जगह कौन सी है?", options:["सहारा","थार","मिस्र","डेजर्ट"], answer:"सहारा"},
-      {q:"सबसे ऊँची बिल्डिंग कौन सी है?", options:["बुर्ज खलीफा","टोक्यो टॉवर","एम्पायर स्टेट","लोटे वर्ल्ड टावर"], answer:"बुर्ज खलीफा"}
-    ],
-    medium: [
-      {q:"पप्पू ने अपनी माँ से क्या कहा?","options":["माँ, मैं भूखा हूँ","माँ, मुझे नौकरी दो","माँ, मैं ठीक हूँ","माँ, मैं स्कूल गया"], answer:"माँ, मैं भूखा हूँ"},
-      {q:"मोहन का पसंदीदा खेल क्या है?","options":["क्रिकेट","फुटबॉल","बैडमिंटन","हॉकी"], answer:"क्रिकेट"},
-      {q:"अगर पृथ्वी से चाँद हट जाए तो क्या होगा?","options":["समुद्र की लहरें बंद हो जाएंगी","दिन रात बदल जाएगी","कुछ नहीं होगा","सब उड़ जाएंगे"], answer:"समुद्र की लहरें बंद हो जाएंगी"},
-      {q:"गब्बर को कौन पकड़ने वाला था?","options":["शेर","राजू","सन्नी","सांभा"], answer:"सांभा"},
-      {q:"भारत की आज़ादी कब हुई थी?", options:["1947","1950","1930","1919"], answer:"1947"},
-      {q:"रामायण किस भाषा में लिखा गया था?", options:["संस्कृत","हिंदी","उर्दू","तमिल"], answer:"संस्कृत"},
-      {q:"कौन सा जानवर सबसे तेज़ दौड़ता है?", options:["हाथी","चीता","घोड़ा","गैंडा"], answer:"चीता"},
-      {q:"भारत की सबसे बड़ी नदी कौन सी है?", options:["गंगा","यमुना","सिंधु","गोदावरी"], answer:"गंगा"},
-      {q:"मच्छर से क्या बचाव है?", options:["मच्छरदानी","क्रीम","दवाई","साफ सफाई"], answer:"मच्छरदानी"},
-      {q:"भारत का राष्ट्रीय पशु क्या है?", options:["हाथी","गैंडा","बाघ","शेर"], answer:"बाघ"},
-      {q:"सूर्य का केंद्र क्या कहलाता है?", options:["कोर","क्रस्ट","मैटल","कोर"], answer:"कोर"},
-      {q:"भारत का सबसे बड़ा राज्य कौन सा है?", options:["राजस्थान","मध्य प्रदेश","उत्तर प्रदेश","महाराष्ट्र"], answer:"राजस्थान"},
-      {q:"ताजमहल किसने बनवाया था?", options:["शाहजहाँ","औरंगज़ेब","अकबर","जहाँगीर"], answer:"शाहजहाँ"},
-      {q:"सबसे ज्यादा बोली जाने वाली भाषा कौन सी है?", options:["हिंदी","अंग्रेज़ी","चीनी","स्पेनिश"], answer:"हिंदी"},
-      {q:"जल का रासायनिक सूत्र क्या है?", options:["H2O","CO2","NaCl","O2"], answer:"H2O"},
-      {q:"सबसे बड़ी झील कौन सी है?", options:["कैस्पियन","सुपीरियर","विक्टोरिया","मृत्यु"], answer:"कैस्पियन"},
-      {q:"सबसे तेज़ रेल कौन सी है?", options:["शिंकानसेन","मेट्रो","ट्रेन","टैक्सी"], answer:"शिंकानसेन"},
-      {q:"भारत का राष्ट्रीय पक्षी कौन सा है?", options:["मोर","गुलाबी कबूतर","गिद्ध","गुलाबी हंस"], answer:"मोर"},
-      {q:"तुम कौन से ग्रह पर रहते हो?", options:["पृथ्वी","मंगल","शुक्र","बुध"], answer:"पृथ्वी"},
-      {q:"सबसे बड़ा जीव कौन सा है?", options:["व्हेल","शार्क","गैंडा","हाथी"], answer:"व्हेल"},
-      {q:"आम का वैज्ञानिक नाम क्या है?", options:["Mangifera indica","Citrus","Punica","Syzygium"], answer:"Mangifera indica"},
-      {q:"भारत की राष्ट्रीय मुद्रा क्या है?", options:["रुपया","डॉलर","यूरो","पाउंड"], answer:"रुपया"},
-      {q:"सबसे अधिक प्रयोग की जाने वाली गैस कौन सी है?", options:["ऑक्सीजन","नाइट्रोजन","हीलियम","हाइड्रोजन"], answer:"नाइट्रोजन"},
-      {q:"कंप्यूटर की भाषा क्या है?", options:["Python","Hindi","Java","English"], answer:"Python"},
-      {q:"भारत के पहले प्रधानमंत्री कौन थे?", options:["जवाहरलाल नेहरू","महात्मा गांधी","इंदिरा गांधी","सावरकर"], answer:"जवाहरलाल नेहरू"},
-      {q:"दुनिया का सबसे बड़ा महाद्वीप कौन सा है?", options:["एशिया","अफ्रीका","यूरोप","अमेरिका"], answer:"एशिया"},
-      {q:"सबसे तेज़ जानवर कौन सा है?", options:["चीता","शेर","गैंडा","हाथी"], answer:"चीता"},
-      {q:"माउंट एवरेस्ट की ऊंचाई क्या है?", options:["8848 मीटर","8000 मीटर","9000 मीटर","7500 मीटर"], answer:"8848 मीटर"},
-      {q:"सबसे पुराना ग्रंथ कौन सा है?", options:["रामायण","महाभारत","गीता","वेद"], answer:"वेद"}
-    ],
-    hard: [
-      {q:"गुरु नानक देव जी ने कौन-सा सिद्धांत स्थापित किया?", options:["एकेश्वरवाद","बहुदेववाद","नास्तिकवाद","नास्तिकवाद"], answer:"एकेश्वरवाद"},
-      {q:"भारत के पहले राष्ट्रपति कौन थे?", options:["राजेंद्र प्रसाद","डॉ. सर्वपल्ली राधाकृष्णन","डॉ. राजेन्द्र प्रसाद","सत्यपाल सिंह"], answer:"राजेंद्र प्रसाद"},
-      {q:"भारतीय संविधान को किसने लिखा?", options:["डॉ. भीमराव अंबेडकर","महात्मा गांधी","पंडित नेहरू","सावरकर"], answer:"डॉ. भीमराव अंबेडकर"},
-      {q:"सूरज का सबसे नजदीकी ग्रह कौन सा है?", options:["बुध","शुक्र","पृथ्वी","मंगल"], answer:"बुध"},
-      {q:"वेदों की भाषा क्या है?", options:["संस्कृत","पाली","प्राकृत","तमिल"], answer:"संस्कृत"},
-      {q:"किस वर्ष में भारत ने परमाणु परीक्षण किया?", options:["1998","1974","2000","1984"], answer:"1998"},
-      {q:"भारतीय स्वतंत्रता संग्राम का प्रमुख नेता कौन था?", options:["महात्मा गांधी","सुभाष चंद्र बोस","राजा राम मोहन राय","भगत सिंह"], answer:"महात्मा गांधी"},
-      {q:"भारत का राष्ट्रीय खेल कौन सा है?", options:["हॉकी","क्रिकेट","फुटबॉल","कबड्डी"], answer:"हॉकी"},
-      {q:"गांधी जी का असली नाम क्या था?", options:["मोहनदास करमचंद गांधी","महात्मा गांधी","सावरकर","राजगोपाल"], answer:"मोहनदास करमचंद गांधी"},
-      {q:"भारत के प्रथम उप प्रधानमंत्री कौन थे?", options:["वाजपेयी","सावरकर","सरदार पटेल","जवाहरलाल नेहरू"], answer:"सरदार पटेल"},
-      {q:"भारत के संविधान की प्रस्तावना में कितने अधिकार शामिल हैं?", options:["6","7","8","10"], answer:"6"},
-      {q:"भारत का सबसे बड़ा राज्य क्षेत्रफल के हिसाब से कौन सा है?", options:["राजस्थान","मध्य प्रदेश","महाराष्ट्र","उत्तर प्रदेश"], answer:"राजस्थान"},
-      {q:"मौजूदा भारत के राष्ट्रपति कौन हैं? (2025)", options:["द्रौपदी मुर्मू","रामनाथ कोविंद","प्रणब मुखर्जी","श्रीलंका"], answer:"द्रौपदी मुर्मू"},
-      {q:"दुनिया की सबसे लंबी नदी कौन सी है?", options:["नील","अमेज़न","यांग्त्ज़े","गंगा"], answer:"नील"},
-      {q:"कंप्यूटर की सबसे छोटी इकाई क्या कहलाती है?", options:["बिट","बाइट","नैनो","क्वांटम"], answer:"बिट"},
-      {q:"सौरमंडल में सबसे बड़ा ग्रह कौन सा है?", options:["बृहस्पति","शनि","पृथ्वी","मंगल"], answer:"बृहस्पति"},
-      {q:"भारत में पहली बार लोकतंत्र कब आया?", options:["1950","1947","1935","1920"], answer:"1950"},
-      {q:"भारत में कितनी भाषाएँ संविधान में शामिल हैं?", options:["22","18","30","28"], answer:"22"},
-      {q:"सबसे बड़ा ग्रह कौन सा है?", options:["बृहस्पति","शनि","पृथ्वी","मंगल"], answer:"बृहस्पति"},
-      {q:"ताजमहल किस शहर में है?", options:["आगरा","दिल्ली","जयपुर","मुंबई"], answer:"आगरा"},
-      {q:"विकिपीडिया का संस्थापक कौन है?", options:["जिमी वेल्स","मार्क जुकरबर्ग","बिल गेट्स","स्टीव जॉब्स"], answer:"जिमी वेल्स"},
-      {q:"सबसे बड़ा जीव कौन सा है?", options:["नीला व्हेल","हाथी","जिराफ","गैंडा"], answer:"नीला व्हेल"},
-      {q:"आईपीएल की शुरुआत कब हुई?", options:["2008","2005","2010","2012"], answer:"2008"},
-      {q:"ऑस्कर पुरस्कार किस क्षेत्र से संबंधित है?", options:["फिल्म","संगीत","खेल","नाटक"], answer:"फिल्म"},
-      {q:"मोहनजोदड़ो किस नदी के किनारे स्थित है?", options:["सिन्धु","गंगा","यमुना","सरस्वती"], answer:"सिन्धु"},
-      {q:"दुनिया का सबसे बड़ा महासागर कौन सा है?", options:["प्रशांत महासागर","अटलांटिक महासागर","भारतीय महासागर","आर्कटिक महासागर"], answer:"प्रशांत महासागर"},
-      {q:"कंप्यूटर प्रोग्रामिंग की भाषा 'पाइथन' किसने बनाई?", options:["गुइडो वान रोसुम","जेम्स गोस्लिंग","बिल गेट्स","डेनिस रिची"], answer:"गुइडो वान रोसुम"},
-      {q:"भारत में सबसे ज्यादा बोली जाने वाली भाषा कौन सी है?", options:["हिंदी","अंग्रेज़ी","तमिल","बंगाली"], answer:"हिंदी"},
-      {q:"गूगल की स्थापना कब हुई?", options:["1998","2000","1995","2001"], answer:"1998"},
-      {q:"इंटरनेट का आविष्कार किसने किया?", options:["विंटन सर्फ","टिम बर्नर्स-ली","बिल गेट्स","लैरी पेज"], answer:"विंटन सर्फ"},
-      {q:"सबसे ज्यादा इस्तेमाल होने वाला सोशल मीडिया प्लेटफार्म कौन सा है?", options:["फेसबुक","इंस्टाग्राम","ट्विटर","व्हाट्सएप"], answer:"फेसबुक"},
-      {q:"भारत का सबसे बड़ा खेल स्टेडियम कौन सा है?", options:["मोतीराम स्टेडियम","एडेन गार्डन्स","वैंकटेश्वर स्टेडियम","रजिंदर नगर"], answer:"मोतीराम स्टेडियम"},
-      {q:"सबसे पुराना विश्वविद्यालय कौन सा है?", options:["नालंदा विश्वविद्यालय","ओक्सफोर्ड","हार्वर्ड","कम्ब्रिज"], answer:"नालंदा विश्वविद्यालय"}
-    ]
-  };
+    <main>
+      <section id="home" class="hero card">
+        <h1>Earn Daily with Smart Prediction</h1>
+        <p>Join premium cricket prediction contests, submit your answer, and win daily rewards.</p>
+        <button id="joinNowBtn" class="btn gold">Join Now</button>
+      </section>
 
-  // Flatten all questions to 100 for simplicity by mixing difficulties after choice
-  // but we will pick only questions based on difficulty for gameplay
+      <section id="auth" class="grid-2">
+        <div class="card">
+          <h2>Signup</h2>
+          <form id="signupForm">
+            <input name="mobile" type="tel" placeholder="Mobile number" required pattern="[0-9]{10}" />
+            <input name="password" type="password" placeholder="Password (min 6 chars)" required minlength="6" />
+            <button class="btn red" type="submit">Create Account</button>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Login</h2>
+          <form id="loginForm">
+            <input name="mobile" type="tel" placeholder="Mobile number" required pattern="[0-9]{10}" />
+            <input name="password" type="password" placeholder="Password" required />
+            <button class="btn gold" type="submit">Login</button>
+          </form>
+        </div>
+      </section>
 
-  function shuffleArray(arr) {
-    for(let i=arr.length-1; i>0; i--){
-      const j = Math.floor(Math.random()*(i+1));
-      [arr[i],arr[j]] = [arr[j],arr[i]];
-    }
-  }
+      <section id="dashboard" class="card hidden">
+        <h2 id="welcomeText">Welcome</h2>
+        <p><strong>Contest status:</strong> <span id="contestStatus">Loading...</span></p>
+        <p><strong>Payment status:</strong> <span id="paymentStatus">Pending</span></p>
+      </section>
 
-  function startWelcome() {
-    app.innerHTML = `
-      <h1>Welcome to Bakwaas Test 😜</h1>
-      <div class="small-text">पहले अपना नाम डालो:</div>
-      <input id="nameInput" type="text" placeholder="अपना नाम लिखो" />
-      <br />
-      <button id="startBtn" disabled>शुरू करो</button>
-    `;
-    const nameInput = document.getElementById('nameInput');
-    const startBtn = document.getElementById('startBtn');
+      <section id="contest" class="card">
+        <h2>Live Contest</h2>
+        <p>Entry Fee: <span id="entryFee">₹50</span></p>
+        <p>Prize Pool: ₹1000+</p>
+        <p>Time left: <span id="countdown">--:--:--</span></p>
+        <p>Slots left: <span id="slotsLeft">0</span></p>
+        <button id="joinContestBtn" class="btn red">Join Contest</button>
+      </section>
 
-    nameInput.addEventListener('input', () => {
-      startBtn.disabled = !nameInput.value.trim();
-    });
+      <section id="question" class="card">
+        <h2>Daily Cricket Question</h2>
+        <p id="dailyQuestion">Loading question...</p>
+      </section>
 
-    startBtn.onclick = () => {
-      userName = nameInput.value.trim();
-      startDifficulty();
-    }
-  }
+      <section id="payment" class="card">
+        <h2>Payment Section</h2>
+        <p>Pay entry fee and upload screenshot.</p>
+        <img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=upi%3A%2F%2Fpay%3Fpa%3Deagle2%40upi%26pn%3DEagle%25202.0" alt="Payment QR" />
+        <p>Pay ₹50 and upload screenshot.</p>
+      </section>
 
-  function startDifficulty() {
-    app.innerHTML = `
-      <h1>डिफिकल्टी चुनो</h1>
-      <button class="difficulty-btn" data-level="easy">Easy</button>
-      <button class="difficulty-btn" data-level="medium">Medium</button>
-      <button class="difficulty-btn" data-level="hard">Hard</button>
-    `;
+      <section class="card">
+        <h2>Prediction Submission Form</h2>
+        <form id="predictionForm" enctype="multipart/form-data">
+          <input name="name" type="text" placeholder="Full name" required />
+          <input name="mobile" type="tel" placeholder="Mobile number" required pattern="[0-9]{10}" />
+          <textarea name="answer" rows="4" placeholder="Your answer" required></textarea>
+          <label class="upload">Payment screenshot <input name="screenshot" type="file" accept="image/*" required /></label>
+          <button class="btn gold" type="submit">Submit Answer</button>
+        </form>
+      </section>
 
-    const buttons = document.querySelectorAll('.difficulty-btn');
-    buttons.forEach(btn => {
-      btn.onclick = () => {
-        difficulty = btn.getAttribute('data-level');
-        prepareQuestions();
-        showQuestion();
-      }
-    });
-  }
+      <section id="winners" class="card">
+        <h2>Winners</h2>
+        <div id="winnersList" class="winners-grid"></div>
+      </section>
 
-  function prepareQuestions() {
-    // Get 100 questions or less based on difficulty
-    // For demo: max 30 questions for medium and hard, 40 for easy.
-    let pool = allQuestions[difficulty];
-    shuffleArray(pool);
-    if(difficulty === 'easy'){
-      questions = pool.slice(0, 40);
-    } else if(difficulty === 'medium'){
-      questions = pool.slice(0, 30);
-    } else {
-      questions = pool.slice(0, 30);
-    }
-    currentQIndex = 0;
-    score = 0;
-  }
+      <section id="admin-panel" class="card hidden">
+        <h2>Admin Panel</h2>
+        <form id="adminConfigForm">
+          <input name="question" type="text" placeholder="Change daily question" required />
+          <input name="entryFee" type="number" min="1" placeholder="Entry price" required />
+          <label><input name="contestEnabled" type="checkbox" /> Contest Enabled</label>
+          <button class="btn red" type="submit">Update Config</button>
+        </form>
+        <form id="adminWinnersForm">
+          <input name="name" type="text" placeholder="Winner name" required />
+          <input name="photo" type="url" placeholder="Winner photo URL" required />
+          <input name="amount" type="number" min="1" placeholder="Winning amount" required />
+          <button class="btn gold" type="submit">Add Winner</button>
+        </form>
+        <button id="loadUsersBtn" class="btn">View All Users Data</button>
+        <pre id="usersDump"></pre>
+      </section>
+    </main>
 
-  function showQuestion() {
-    if(currentQIndex >= questions.length){
-      showCertificate();
-      return;
-    }
+    <footer class="footer">
+      <a href="https://chat.whatsapp.com/" target="_blank" rel="noreferrer">Join WhatsApp Group</a>
+      <p>Contact: support@eagleprediction.com</p>
+      <small>Disclaimer: This platform is for skill-based prediction entertainment only.</small>
+    </footer>
 
-    const q = questions[currentQIndex];
-    app.innerHTML = `
-      <h1>सवाल ${currentQIndex+1} / ${questions.length}</h1>
-      <div class="question">${q.q}</div>
-      <div class="options">
-        ${q.options.map((opt,i)=>`<button class="option-btn" data-opt="${opt}">${opt}</button>`).join('')}
-      </div>
-      <div class="message" id="message"></div>
-    `;
-
-    const optionButtons = document.querySelectorAll('.option-btn');
-    const messageDiv = document.getElementById('message');
-
-    optionButtons.forEach(btn => {
-      btn.onclick = () => {
-        const selected = btn.getAttribute('data-opt');
-        if(selected === q.answer){
-          score++;
-          messageDiv.textContent = "🎉 बढ़िया! सही जवाब!";
-          messageDiv.classList.remove('wrong');
-          messageDiv.style.color = "#00b894";
-        } else {
-          messageDiv.textContent = "😢 ओह नो! गलत जवाब!";
-          messageDiv.classList.add('wrong');
-          messageDiv.style.color = "#d63031";
-        }
-        // disable all buttons
-        optionButtons.forEach(b => b.disabled = true);
-
-        // wait 1.5 second and next question
-        setTimeout(() => {
-          currentQIndex++;
-          showQuestion();
-        }, 1500);
-      };
-    });
-  }
-
-  function showCertificate() {
-    app.innerHTML = `
-      <div class="certificate" id="certificate">
-        <h2>🏆 प्रमाणपत्र 🏆</h2>
-        <p>यह प्रमाणित किया जाता है कि</p>
-        <h1 style="color:#d63031;">${userName}</h1>
-        <p>ने Bakwaas Test में</p>
-        <h2>${score} / ${questions.length} सही उत्तर दिए।</h2>
-        <p>तुमने शानदार प्रदर्शन किया! 🎉</p>
-        <div class="cert-footer">© Bakwaas Test 2025</div>
-      </div>
-    `;
-    document.getElementById('bottomButtons').style.display = "flex";
-  }
-
-  downloadBtn.onclick = () => {
-    const cert = document.getElementById('certificate');
-    if(!cert) return;
-
-    html2canvas(cert).then(canvas => {
-      // Create a temporary link to download the image
-      canvas.toBlob(blob => {
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `${userName}_certificate.png`;
-        a.click();
-        URL.revokeObjectURL(url);
-      });
-    });
-  };
-
-  restartBtn.onclick = () => {
-    document.getElementById('bottomButtons').style.display = "none";
-    userName = '';
-    difficulty = '';
-    questions = [];
-    score = 0;
-    currentQIndex = 0;
-    startWelcome();
-  };
-
-  // Start the game on load
-  startWelcome();
-
-</script>
-</body>
+    <div id="joinPopup" class="popup hidden"></div>
+    <script src="script.js"></script>
+  </body>
 </html>
